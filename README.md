@@ -28,13 +28,13 @@ This repository uses GitHub Actions for automated testing and deployment:
 
 - **lint-validate.yml**: Validates HTML syntax, accessibility, and structure on every push and PR
 - **test.yml**: Runs tests from `APP_Health_Check.tests.md` on every push and PR
-- **deploy.yml**: Automatically deploys to GitHub Pages on push to main branch
+- **deploy.yml**: Builds on push to `dev` and `prod`; deploys to GitHub Pages only on push to `prod`
 
 ### Deployment
 
 The application is automatically deployed to GitHub Pages:
 - **Live URL**: Available at `https://xDeniel.github.io/health-journal`
-- **Updates**: New changes to main branch are deployed automatically
+- **Updates**: New changes merged to the `prod` branch are deployed automatically
 
 ## Running Tests Locally
 
@@ -66,7 +66,7 @@ Tests are defined in `APP_Health_Check.tests.md` and are executed via the CI/CD 
 
 ### Code Changes
 
-- All changes should be committed to the `main` branch
+- All changes are committed to the `dev` branch first; `prod` receives them only after testing
 - CI/CD pipeline automatically runs tests and deploys on push
 - Monitor GitHub Actions for build status
 

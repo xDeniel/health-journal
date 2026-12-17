@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [dev]
+    branches: [dev, prod]
   pull_request:
     branches: [dev]
 
@@ -53,11 +53,11 @@ jobs:
           echo "## Build summary" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "Branch: ${GITHUB_REF_NAME}" >> "$GITHUB_STEP_SUMMARY"
-          echo "Pages deploy runs only on main (currently disabled on dev)." >> "$GITHUB_STEP_SUMMARY"
+          echo "Pages deploy runs only on pushes to prod. dev builds and uploads the artifact only." >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/prod'
     runs-on: ubuntu-latest
     permissions:
       pages: write
