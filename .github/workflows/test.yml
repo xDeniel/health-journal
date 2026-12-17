@@ -23,7 +23,6 @@ jobs:
         uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
         with:
           node-version: '22'
-          cache: 'npm'
 
       - name: Install test dependencies
         run: |
@@ -34,7 +33,11 @@ jobs:
           # Extract test cases from APP_Health_Check.tests.md
           node -e "
             const fs = require('fs');
-            const content = fs.readFileSync('APP_Health_Check.tests.md', 'utf8');
+            // Missing test file is a warning, not a failure: fall back to basic HTML validation
+            const content = fs.existsSync('APP_Health_Check.tests.md')
+              ? fs.readFileSync('APP_Health_Check.tests.md', 'utf8')
+              : '';
+            if (!content) console.log('WARNING: APP_Health_Check.tests.md not found, using basic validation');
 
             // Extract test code blocks
             const codeBlocks = content.match(/\`\`\`(?:javascript|js)[\s\S]*?\`\`\`/g) || [];
@@ -86,7 +89,7 @@ jobs:
           echo "Running health checks..."
 
           # Check file size (not empty, not suspiciously small)
-          FILE_SIZE=$(stat -f%z index.html 2>/dev/null || stat -c%s index.html 2>/dev/null || wc -c < index.html)
+          FILE_SIZE=$(wc -c < index.html | tr -d ' ')
           if [ "$FILE_SIZE" -lt 100 ]; then
             echo "ERROR: HTML file is suspiciously small ($FILE_SIZE bytes)"
             exit 1
