@@ -276,9 +276,10 @@ details.fine{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);f
  <h2>Istoric</h2><div id="sxl"></div>
 </section>
 <section class="view" data-v="contrast" data-t="Substanțe de contrast">
- <div class="card tos" id="cti"></div>
  <div class="tos" id="ctl2" style="margin-top:14px"></div>
- <dialog id="ctask" aria-labelledby="ctat"><h2 id="ctat">Investigație nouă</h2><p>Vrei să adaugi o nouă investigație?</p><div class="acts"><button type="button" id="ctyes">Da</button><button type="button" class="alt" id="ctno">Nu</button></div></dialog>
+ <div class="card tos" id="cti" style="margin-top:14px"></div>
+ <div class="acts"><button type="button" class="alt" id="ctadd" style="width:100%"></button></div>
+ <dialog id="ctask" aria-labelledby="ctat"><h2 id="ctat"></h2><p id="ctaq"></p><div class="acts"><button type="button" id="ctyes"></button><button type="button" class="alt" id="ctno"></button></div></dialog>
  <div class="card" id="ctfc" hidden style="margin-top:14px"><form id="ctf" novalidate>
   <label>Investigație<select id="ctm"><option value="ct">CT (tomografie computerizată)</option><option value="rmn">RMN (rezonanță magnetică)</option></select></label>
   <label>Data investigației<input type="date" id="ctd"></label>
@@ -360,9 +361,10 @@ details.fine{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);f
 <dialog id="bpd" aria-labelledby="bpt"><form id="bpf" novalidate><h2 id="bpt">Actualizează tensiunea</h2><p>Nu avem o valoare a tensiunii din ultimele 12 luni. Tensiunea sistolică (valoarea mare) este folosită la riscul SCORE2.</p>
  <label>Tensiunea sistolică (mmHg)<input type="text" id="bpv" inputmode="numeric" autocomplete="off"></label><label>Data măsurării<input type="date" id="bpdt"></label>
  <div class="acts"><button type="submit">Salvează</button><button type="button" class="alt" id="bpl">Mai târziu</button></div><p id="bpm" role="status"></p></form></dialog>
-<dialog id="pop"><h3>Generează-ți profilul</h3><p>Profilul (nume, vârstă, sex, tensiune, fumat, diabet) se completează din rapoartele intermediare. Încarcă un raport intermediar sau completează datele manual.</p>
- <label class="file"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></i><span>Încarcă raport intermediar<small>PDF</small></span><input type="file" id="files2" class="sr" accept="application/pdf" multiple></label>
- <button class="alt" data-pe style="width:100%">Completează manual</button><button class="alt" id="later">Mai târziu</button></dialog>
+<dialog id="pop"><h3 id="popt">Generează-ți profilul</h3><p>Profilul (nume, vârstă, sex, tensiune, fumat, diabet) se completează din rapoartele intermediare. Încarcă un raport intermediar sau completează datele manual.</p>
+ <div class="opts" id="popo" role="radiogroup" aria-labelledby="popt"><label><input type="radio" name="pm" value="upload" checked><span id="pmu">Încarcă raport intermediar</span></label><label><input type="radio" name="pm" value="manual"><span id="pmm">Completează manual</span></label></div>
+ <input type="file" id="files2" class="sr" accept="application/pdf" multiple>
+ <button id="popgo" style="width:100%;margin-top:12px">Continuă</button><button class="alt" id="later">Mai târziu</button></dialog>
 <dialog id="ped" aria-labelledby="pet"><form id="pef" novalidate><h2 id="pet">Editează profilul</h2><p class="mut">Valorile se salvează cu data de azi. Un raport intermediar cu dată mai nouă le înlocuiește.</p><div id="pefs"></div><div class="acts"><button type="submit">Salvează</button><button type="button" class="alt" id="pec">Renunță</button></div><p id="pem" role="status"></p></form></dialog>
 <dialog id="nickd" aria-labelledby="nkt"><form id="nkf" novalidate><h2 id="nkt">Cum vrei să te salutăm?</h2><p>Numele apare în salutul de pe Acasă și rămâne doar pe dispozitivul tău.</p><label>Numele sau porecla<input type="text" id="nkv" maxlength="30" autocomplete="nickname"></label><label class="chk"><input type="checkbox" id="nksx"> Activează scorul de activitate sexuală (opțional, îl poți schimba oricând din Setări)</label><label class="chk"><input type="checkbox" id="nkcy"> Activează meniul Evoluție ciclu, pentru tine sau pentru partenera ta (opțional, îl poți schimba oricând din Setări)</label><h3 style="margin:18px 0 6px">Profilul tău</h3><p class="mut">Ai nevoie de un profil (cel puțin numele, vârsta și sexul) ca să folosești aplicația. Îl poți genera dintr-un raport intermediar sau îl poți completa manual.</p>
  <label class="file" style="margin-bottom:10px"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></i><span>Generează profilul din raport intermediar<small>Preiau vârsta, sexul, numele și celelalte date din PDF</small></span><input type="file" id="files4" class="sr" accept="application/pdf" multiple></label>
@@ -835,7 +837,7 @@ function cyScoreRender(st,fl){if(!st||st.len.length<1){$('cysc').innerHTML=`<p c
  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',show);window.showTheme=show;show();}
 const clock=()=>{const d=new Date();$('today').textContent=d.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})+', '+d.toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'})};setInterval(()=>$('today')&&clock(),15000);
 let pmName=false;
-function render(){document.title=L('MD Jurnal Sănătate','MD Health Journal');legRender();rtRender();window.showTheme&&showTheme();profile();sxRender();cyRender();ctRender();$('mcic').hidden=!cycOk();// without a profile (age + sex) Home shows only the reminder in the score card; the menu button is hidden too
+function render(){document.title=L('MD Jurnal Sănătate','MD Health Journal');legRender();rtRender();window.showTheme&&showTheme();profile();sxRender();cyRender();ctRender();popUi();$('mcic').hidden=!cycOk();// without a profile (age + sex) Home shows only the reminder in the score card; the menu button is hidden too
  const np=needProf();document.body.classList.toggle('noprof',np);document.querySelectorAll('.np-h').forEach(e=>e.hidden=np);['sxlb','sxc','sxh'].forEach(i=>$(i).hidden=np||!sxOk());
  const h=new Date().getHours();
  // reports list the surname first, so a name from a report greets by the first given name (2nd word); a nickname wins
@@ -963,6 +965,7 @@ const up=async e=>{$('pop').open&&$('pop').close();if(location.hash!=='#rezultat
 for(const k of ['files','files2','files3','files4'])$(k).onchange=up;
 document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('npf'))up(e)});
 $('later').onclick=()=>$('pop').close();
+$('popgo').onclick=()=>{if(document.querySelector('input[name=pm]:checked').value==='manual')openPE();else $('files2').click()};
 $('manual').onclick=()=>{queue.unshift({name:'Raport introdus manual '+nowT(),date:'',rows:'',note:''});review()};
 // encrypted backup: PBKDF2-SHA256 (600 000 iterations, OWASP 2023) -> AES-256-GCM; text = AMENC1.<iterations>.<base64(salt16|iv12|ciphertext+tag)>
 const cleanP=p=>{if(!p||typeof p!=='object')return null;const o={};if(typeof p.name==='string')o.name=p.name.slice(0,80);if(Number.isInteger(p.age)&&p.age>0&&p.age<120)o.age=p.age;if(p.sex==='m'||p.sex==='f')o.sex=p.sex;for(const k of['smk','dm','cvd'])if(typeof p[k]==='boolean')o[k]=p[k];if(['nu','cronica','acuta','nespecificata'].includes(p.ckd))o.ckd=p.ckd;if(Number.isFinite(p.sbp))o.sbp=p.sbp;if(/^\d{4}-\d\d-\d\d$/.test(p.dob))o.dob=p.dob;return o};
@@ -1020,7 +1023,10 @@ function route(){let v=(location.hash.slice(1)||'acasa');if(v==='ciclu'&&!cycOk(
  $('ttl').textContent=el.dataset.t||'';$('sh').textContent=el.dataset.t||'';$('sh').hidden=cur==='acasa';scrollTo(0,0);closeDD();if(dir&&!rm.matches)el.animate([{opacity:0,transform:`translateX(${dir*24}px)`},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});dir=0;
  if(cur==='profil'&&needProf()&&!$('pop').open&&!$('disc').open&&!$('bpd').open)$('pop').showModal();
  if(cur==='contrast'){$('ctfc').hidden=true;if(!$('ctask').open)$('ctask').showModal()}}
-$('ctyes').onclick=()=>{$('ctask').close();$('ctfc').hidden=false;$('cts').focus()};
+function ctOpen(){if($('ctask').open)$('ctask').close();$('ctfc').hidden=false;$('ctfc').scrollIntoView({behavior:rm.matches?'auto':'smooth',block:'start'});$('ctm').focus({preventScroll:true})}
+function popUi(){$('pmu').textContent=L('Încarcă raport intermediar','Upload interim report');$('pmm').textContent=L('Completează manual','Fill in manually');$('popgo').textContent=L('Continuă','Continue');$('later').textContent=L('Mai târziu','Later')}
+function ctUi(){$('ctat').textContent=L('Investigație nouă','New scan');$('ctaq').textContent=L('Vrei să adaugi o nouă investigație?','Do you want to add a new scan?');$('ctyes').textContent=L('Da','Yes');$('ctno').textContent=L('Nu','No');$('ctadd').textContent=L('Adaugă investigație','Add scan')}
+$('ctyes').onclick=ctOpen;$('ctadd').onclick=ctOpen;
 $('ctno').onclick=()=>$('ctask').close();
 $('fab').onclick=()=>$('menud').showModal();$('mnx').onclick=()=>$('menud').close();$('menud').addEventListener('click',e=>{if(e.target.closest('a')||e.target===$('menud'))$('menud').close()});
 $('back').onclick=()=>{goingBack=true;location.hash=hist.pop()||'acasa'};
@@ -1031,7 +1037,7 @@ const CTA={ct:[['Iohexol','Iohexol','Omnipaque'],['Iopromidă','Iopromide','Ultr
 const CTX=/omniscan|gadodiam|magnevist|gadopentet/i,CTR=()=>[L('Fără reacție','No reaction'),L('Reacție ușoară','Mild reaction'),L('Reacție moderată','Moderate reaction'),L('Reacție severă','Severe reaction')];
 function ctList(){const m=$('ctm').value;$('ctl').innerHTML=CTA[m].map(([r,e,b],g)=>(g=L(r,e),`<option value="${esc(g+' ('+b+')')}">`)).join('');
  $('ctsug').innerHTML=`<p class="mut">${L('Sugestii pentru ','Suggestions for ')}${m==='ct'?L('CT (substanțe iodate):','CT (iodinated agents):'):L('RMN (substanțe pe bază de gadoliniu):','MRI (gadolinium-based agents):')}</p><div class="acts">${CTA[m].map(([r,e,b],g)=>(g=L(r,e),`<button type="button" class="alt sm" data-cts="${esc(g+' ('+b+')')}">${esc(g)} <span class="mut">${esc(b)}</span></button>`)).join('')}</div>`}
-function ctRender(){if(!$('cti'))return;if(!$('ctd').value)$('ctd').value=today();ctList();
+function ctRender(){if(!$('cti'))return;ctUi();if(!$('ctd').value)$('ctd').value=today();ctList();
  const all=[...extra.ctr].sort((a,b)=>b.d.localeCompare(a.d)),last=m=>all.find(c=>c.m===m),rx=all.filter(c=>c.r>0),mx=Math.max(0,...rx.map(c=>c.r));
  const row=(c,lab)=>c?`<div class="bl-r"><b>${lab}</b><span class="v">${esc(c.s)}</span><span class="mut">${fd(c.d)}${c.ml?` · ${String(c.ml).replace('.',lang==='en'?'.':',')} mL`:''} · ${CTR()[c.r]}</span></div>`:`<div class="bl-r"><b>${lab}</b><span class="mut">${L('Nimic salvat','Nothing saved')}</span></div>`;
  let adv=[L('Spune medicului radiolog ce substanță ai primit și dacă ai avut vreo reacție, înainte de orice nouă investigație cu contrast.','Tell the radiologist which agent you received and whether you had any reaction, before any new contrast scan.'),
