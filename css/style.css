@@ -13,7 +13,7 @@ header>div,main{max-width:1080px;margin:auto}
 #lg{margin-left:auto;display:flex;padding:4px;border-radius:99px;background:var(--vx);border:0;cursor:pointer;font:700 14px Manrope,sans-serif}
 #lg span{padding:8px 13px;border-radius:99px;color:#fff}
 #lg[data-l=ro] span:first-child,#lg[data-l=en] span:nth-child(2){background:#fff;color:var(--v)}
-#th{margin-left:6px;display:flex;padding:4px;border-radius:99px;background:var(--vx);border:0;cursor:pointer;font:700 15px Manrope,sans-serif;min-height:0}#th span{padding:7px 10px;border-radius:99px;color:#fff;line-height:1}#th[data-t=light] span:first-child,#th[data-t=dark] span:nth-child(2){background:#fff;color:var(--v)}
+#th{margin-left:6px;display:flex;padding:4px;border-radius:99px;background:var(--vx);border:0;cursor:pointer;font:700 14px Manrope,sans-serif;min-height:0}#th span{padding:8px 13px;border-radius:99px;color:#fff;line-height:1}#th[data-t=light] span:first-child,#th[data-t=dark] span:nth-child(2){background:#fff;color:var(--v)}
 .brand{line-height:1.15}@media(max-width:400px){.bar{gap:8px}.brand{font-size:15px}#lg span{padding:7px 9px}#th span{padding:6px 8px}}@media(max-width:340px){.brand{font-size:14px}}
 .day{margin:26px 0 0;font-weight:600;font-size:14px}
 h1{margin:2px 0 4px;font-size:clamp(32px,6vw,46px);line-height:1.05;font-weight:800}
