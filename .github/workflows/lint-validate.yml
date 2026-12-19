@@ -17,7 +17,17 @@ jobs:
   validate-html:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      # actions/checkout cannot fetch SHA-256 commits (it initialises a SHA-1 repo),
+      # so this repository (SHA-256 object format) is fetched directly.
+      - name: Checkout repository (SHA-256)
+        env:
+          REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          git init --object-format=sha256 -q .
+          git remote add origin "https://github.com/${REPO}.git"
+          git fetch --depth 1 -q origin "$COMMIT"
+          git checkout -q FETCH_HEAD
 
       - name: Validate HTML syntax
         run: |
